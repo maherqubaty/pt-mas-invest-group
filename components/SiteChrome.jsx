@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -37,11 +38,13 @@ const links = {
 
 const PHONE = "6281227921020";
 
+// First address - New address
 const ADDRESS =
-  "PT MAS INVEST GROUP, Jalan Raya Juwana Pati, RT.1/RW.1, Ds. Gadingrejo, Juwana (Depan Gapura Gempol), Kabupaten Pati, Jawa Tengah, Indonesia 59185";
-
-const SECOND_ADDRESS =
   "PT MAS INVEST GROUP, Jl. Kudus - Cengkalsewu, Pengingwangi, Kasiyan, Kec. Sukolilo, Kabupaten Pati, Jawa Tengah 59172, Indonesia";
+
+// Second address - Current address
+const SECOND_ADDRESS =
+  "PT MAS INVEST GROUP, Jalan Raya Juwana Pati, RT.1/RW.1, Ds. Gadingrejo, Juwana (Depan gapura gempol), KAB. PATI, JUWANA, JAWA TENGAH, ID, 59185";
 
 const message = encodeURIComponent(
   "Hello PT MAS INVEST GROUP, I would like to request product information and a quotation."
