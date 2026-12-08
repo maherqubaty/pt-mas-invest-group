@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -71,6 +72,7 @@ export function ExportTicker({ lang = "en" }) {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { lang, setLang } = useSiteLanguage();
+
   const navLinks = links[lang] || links.en;
 
   return (
@@ -84,6 +86,9 @@ export function SiteHeader() {
           <img
             src={LOGO}
             alt="PT MAS INVEST GROUP logo"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
           />
 
           <span>
@@ -122,7 +127,7 @@ export function SiteHeader() {
             className="header-cta"
             href={WA}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <MessageCircle size={16} />
             <span>
@@ -131,9 +136,11 @@ export function SiteHeader() {
           </a>
 
           <button
+            type="button"
             className="menu-toggle"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -156,6 +163,9 @@ export function SiteFooter() {
           <img
             src={LOGO}
             alt="PT MAS INVEST GROUP logo"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
           />
 
           <span>
@@ -205,7 +215,8 @@ export function SiteFooter() {
         </span>
 
         <a href="#top" className="back-top">
-          <ArrowUp size={16} /> TOP
+          <ArrowUp size={16} />
+          TOP
         </a>
       </div>
     </footer>
@@ -217,6 +228,7 @@ export function PageShell({ children }) {
 
   return (
     <main
+      id="top"
       className={`site ${lang === "ar" ? "rtl" : ""}`}
       dir={lang === "ar" ? "rtl" : "ltr"}
     >
@@ -230,7 +242,7 @@ export function PageShell({ children }) {
         className="whatsapp-float"
         href={WA}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label="Chat with PT MAS INVEST GROUP on WhatsApp"
       >
         <MessageCircle size={27} />
