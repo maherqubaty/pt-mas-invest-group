@@ -6,6 +6,18 @@ import { PageShell } from "../../components/SiteChrome";
 import { useSiteLanguage } from "../../components/LanguageProvider";
 import { MediaImage } from "../../components/MediaSlot";
 
+const BASE_PATH = "/pt-mas-invest-group";
+
+function sitePath(path) {
+  if (!path || !path.startsWith("/")) return path;
+
+  if (path === BASE_PATH || path.startsWith(`${BASE_PATH}/`)) {
+    return path;
+  }
+
+  return `${BASE_PATH}${path}`;
+}
+
 export default function AboutPage() {
   const { lang } = useSiteLanguage();
   const ar = lang === "ar";
@@ -41,7 +53,10 @@ export default function AboutPage() {
         </p>
 
         <div className="breadcrumb">
-          <a href="/">{ar ? "الرئيسية" : "Home"}</a> /{" "}
+          <a href={sitePath("/")}>
+            {ar ? "الرئيسية" : "Home"}
+          </a>
+          {" / "}
           {ar ? "من نحن" : "About Us"}
         </div>
       </section>
@@ -50,6 +65,7 @@ export default function AboutPage() {
       <section className="section about-page-layout">
         <div>
           <div className="section-kicker">PT MAS INVEST GROUP</div>
+
           <h2>
             {ar
               ? "متخصصون في إنتاج وتوريد فحم قشور جوز الهند الطبيعي."
@@ -70,8 +86,9 @@ export default function AboutPage() {
               : "We welcome inquiries about product specifications, custom dimensions, packaging, samples and export orders."}
           </p>
 
-          <a className="text-link" href="/contact">
-            {ar ? "تواصل مع فريقنا" : "Contact Our Team"}{" "}
+          <a className="text-link" href={sitePath("/contact")}>
+            {ar ? "تواصل مع فريقنا" : "Contact Our Team"}
+            {" "}
             <ArrowUpRight size={16} />
           </a>
         </div>
@@ -113,7 +130,11 @@ export default function AboutPage() {
       <section className="section about-values">
         <div className="about-value">
           <b>01</b>
-          <h3>{ar ? "مواد خام طبيعية" : "Natural Raw Materials"}</h3>
+
+          <h3>
+            {ar ? "مواد خام طبيعية" : "Natural Raw Materials"}
+          </h3>
+
           <p>
             {ar
               ? "التركيز على منتجات فحم قشور جوز الهند الطبيعي."
@@ -123,7 +144,11 @@ export default function AboutPage() {
 
         <div className="about-value">
           <b>02</b>
-          <h3>{ar ? "مواصفات مخصصة" : "Custom Specifications"}</h3>
+
+          <h3>
+            {ar ? "مواصفات مخصصة" : "Custom Specifications"}
+          </h3>
+
           <p>
             {ar
               ? "توفير أشكال ومقاسات وفق متطلبات المشتري."
@@ -133,7 +158,11 @@ export default function AboutPage() {
 
         <div className="about-value">
           <b>03</b>
-          <h3>{ar ? "استفسارات التصدير" : "Export Inquiries"}</h3>
+
+          <h3>
+            {ar ? "استفسارات التصدير" : "Export Inquiries"}
+          </h3>
+
           <p>
             {ar
               ? "نستقبل استفسارات العملاء من الشرق الأوسط وأوروبا وآسيا والولايات المتحدة."
