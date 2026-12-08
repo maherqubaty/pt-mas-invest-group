@@ -1,5 +1,6 @@
- "use client";
+"use client";
 
+import { sitePath } from "../components/sitePath";
 import { useMemo, useState } from "react";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { ExportTicker } from "../components/SiteChrome";
@@ -108,7 +109,7 @@ export default function Home() {
     <main dir={rtl ? "rtl" : "ltr"} className={rtl ? "site rtl" : "site"}>
       <header className="header">
         <a className="brand" href="#home" aria-label="PT MAS INVEST GROUP home">
-          <img src="/company-logo.webp" alt="PT MAS INVEST GROUP logo" />
+          <img src={sitePath("/company-logo.webp")} alt="PT MAS INVEST GROUP logo" />
           <span><b>PT MAS INVEST GROUP</b><small>NATURAL COCONUT SHELL CHARCOAL</small></span>
         </a>
         <nav className={menuOpen ? "nav open" : "nav"}>
@@ -218,7 +219,7 @@ export default function Home() {
       </section>
 
       <footer className="footer footer-expanded">
-        <div className="footer-company"><a className="brand footer-brand" href="/"><img src="/company-logo.webp" alt="PT MAS INVEST GROUP logo"/><span><b>PT MAS INVEST GROUP</b><small>{t.footer}</small></span></a><p>Natural coconut shell charcoal briquettes for shisha and BBQ markets. Contact our team for product specifications and export inquiries.</p></div>
+        <div className="footer-company"><a className="brand footer-brand" href={sitePath("/")}><img src={sitePath("/company-logo.webp")} alt="PT MAS INVEST GROUP logo"/><span><b>PT MAS INVEST GROUP</b><small>{t.footer}</small></span></a><p>Natural coconut shell charcoal briquettes for shisha and BBQ markets. Contact our team for product specifications and export inquiries.</p></div>
         <div className="footer-links"><b>{lang === "ar" ? "تصفح" : "Explore"}</b>{t.nav.map((label,i)=><a key={label} href={navLinks[i]}>{label}</a>)}</div>
         <div className="footer-contact"><b>{lang === "ar" ? "التواصل" : "Contact"}</b><span>+62 812-2792-1020</span><a href="mailto:info@ptmasinvestgroup.com">info@ptmasinvestgroup.com</a><span>{ADDRESS}</span></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} PT MAS INVEST GROUP. {t.rights}</span><a href="#home" className="back-top"><ArrowUp size={16}/> TOP</a></div>
