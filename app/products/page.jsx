@@ -1,4 +1,4 @@
-"use client";
+import { sitePath } from "../../components/sitePath";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Flame, MessageCircle } from "lucide-react";
 import { PageShell } from "../../components/SiteChrome";
@@ -52,7 +52,7 @@ export default function ProductsPage() {
     <section className="page-hero">
       <div className="section-kicker">OUR PRODUCT</div><h1>COCONUT CHARCOAL<br/><span>BRIQUETTES</span></h1>
       <p>Custom-shaped coconut shell charcoal briquettes for shisha and BBQ, made to meet your requested specifications.</p>
-      <div className="breadcrumb"><a href="/">Home</a> / Products</div>
+      <div className="breadcrumb"><a href={sitePath("/")}>Home</a> / Products</div>
     </section>
     <section className="section catalog-section">
       <div className="section-heading"><div><div className="section-kicker">{ar?"منتجاتنا":"OUR PRODUCTS"}</div><h2>{ar?"قوالب فحم جوز الهند":"Coconut charcoal briquettes"}</h2></div><p>{ar?"قوالب مخصصة للشيشة والشواء، ويمكن تصنيع الأشكال والمقاسات حسب طلب العميل.":"Custom briquettes for shisha and BBQ. Shapes and sizes can be made to order."}</p></div>
@@ -76,6 +76,6 @@ export default function ProductsPage() {
       <div className="section-heading"><div><div className="section-kicker">{ar?"التغليف":"PACKAGING"}</div><h2>{ar?<>علامة خاصة أو<br/>تعبئة عملية بالجملة.</>:<>Private label or<br/>practical bulk packing.</>}</h2></div><p>{ar?"اختر نوع التغليف المناسب للبيع والشحن ومتطلبات علامتك التجارية.":"Choose a packaging structure that suits your sales channels, shipping and brand requirements."}</p></div>
       <div className="packaging-grid">{packaging.map((x,i)=><article className="pack-card" key={x[0]}><div className="pack-image"><span>0{i+1}</span><MediaImage src={x[2] || "/uploads/products/custom-packaging.jpg"} alt={x[0]} title="Add packaging photo" path="/uploads/products/custom-packaging.jpg" compact/></div><div><h3>{ar ? (["كرتون المهاجر الرئيسي","كرتون 1 كغ","كرتون 500 غرام","تغليف مخصص"][i]) : x[0]}</h3><p>{ar ? (["كرتون فحم جوز الهند — 1 كغ × 10 قطع كما يظهر على العبوة.","عبوة المهاجر 1 كغ، 64 قطعة كما هو مطبوع على العبوة.","عبوة المهاجر 500 غرام، 36 قطعة كما هو مطبوع على العبوة.","أضف تصميم الكرتون والعلامة التجارية الخاصة وترتيب التعبئة."][i]) : x[1]}</p></div></article>)}</div>
     </section>
-    <section className="quote-banner"><div><div className="section-kicker">{ar?"طلب مخصص":"CUSTOM REQUEST"}</div><h2>{ar?"هل تحتاج إلى شكل أو مقاس أو تغليف غير مدرج؟":"Need a shape, size or packing not listed?"}</h2><p>{ar?"أخبرنا بالسوق المستهدف والكمية والمواصفات، وسنتابع معك بعرض سعر.":"Tell us your target market, quantity and specifications. Our team will follow up with a quotation."}</p></div><a className="btn btn-primary" href="/contact">{ar?"اطلب عرض سعر":"Request a quote"} <ArrowUpRight size={18}/></a></section>
+    <section className="quote-banner"><div><div className="section-kicker">{ar?"طلب مخصص":"CUSTOM REQUEST"}</div><h2>{ar?"هل تحتاج إلى شكل أو مقاس أو تغليف غير مدرج؟":"Need a shape, size or packing not listed?"}</h2><p>{ar?"أخبرنا بالسوق المستهدف والكمية والمواصفات، وسنتابع معك بعرض سعر.":"Tell us your target market, quantity and specifications. Our team will follow up with a quotation."}</p></div><a className="btn btn-primary" href={sitePath("/contact")}>{ar?"اطلب عرض سعر":"Request a quote"} <ArrowUpRight size={18}/></a></section>
   </PageShell>;
 }
