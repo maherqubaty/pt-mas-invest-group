@@ -8,10 +8,13 @@ const links = {
   ar: [["الرئيسية", "/"],["من نحن", "/about"],["منتجاتنا", "/products"],["المعرض", "/gallery"],["المدونة", "/blog"],["اتصل بنا", "/contact"]]
 };
 const PHONE = "6281227921020";
-const ADDRESS = "PT MAS INVEST GROUP, Jl. Kudus - Cengkalsewu, Pengingwangi, Kasiyan, Kec. Sukolilo, Kabupaten Pati, Jawa Tengah 59172, Indonesia";
-const message = encodeURIComponent("Hello PT MAS INVEST GROUP, I would like to request product information and a quotation.");
-const WA = `https://wa.me/${PHONE}?text=${message}`;
+const ADDRESS = "PT MAS INVEST GROUP, Jalan Raya Juwana Pati, RT.1/RW.1, Ds. Gadingrejo, Juwana (Depan Gapura Gempol), Kabupaten Pati, Jawa Tengah, Indonesia 59185";
 
+const SECOND_ADDRESS = "PT MAS INVEST GROUP, Jl. Kudus - Cengkalsewu, Pengingwangi, Kasiyan, Kec. Sukolilo, Kabupaten Pati, Jawa Tengah 59172, Indonesia";
+
+const message = encodeURIComponent("Hello PT MAS INVEST GROUP, I would like to request product information and a quotation.");
+
+const WA = `https://wa.me/${PHONE}?text=${message}`;
 export function ExportTicker({lang="en"}) {
   const text = lang === "ar" ? "نستقبل استفسارات التصدير ✦ الشرق الأوسط ✦ أوروبا ✦ آسيا ✦ الولايات المتحدة ✦ حاويات كاملة 20 و40 قدمًا" : "WE ACCEPT EXPORT INQUIRIES  ✦  MIDDLE EAST  ✦  EUROPE  ✦  ASIA  ✦  UNITED STATES  ✦  FULL 20FT & 40FT CONTAINERS";
   return <div className="export-ticker" aria-label="Export inquiries"><div className="export-ticker-track">{[0,1,2,3].map(n => <span key={n}>{text}</span>)}</div></div>;
@@ -49,8 +52,15 @@ export function SiteFooter() {
       <p>{lang === "ar" ? "قوالب فحم جوز الهند الطبيعي للشيشة والشواء. تواصلوا معنا لمعرفة المواصفات واستفسارات التصدير." : "Natural coconut shell charcoal briquettes for shisha and BBQ markets. Contact our team for product specifications and export inquiries."}</p>
     </div>
     <div className="footer-links"><b>{lang === "ar" ? "تصفح" : "Explore"}</b>{navLinks.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div>
-    <div className="footer-contact"><b>{lang === "ar" ? "التواصل" : "Contact"}</b><span>+62 812-2792-1020</span><a href="mailto:info@ptmasinvestgroup.com">info@ptmasinvestgroup.com</a><span>Jl. Kudus - Cengkalsewu, Sukolilo, Pati, Central Java 59172, Indonesia</span></div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} PT MAS INVEST GROUP. All rights reserved.</span><a href="#top" className="back-top"><ArrowUp size={16}/> TOP</a></div>
+<div className="footer-contact">
+  <b>{lang === "ar" ? "التواصل" : "Contact"}</b>
+  <span>+62 812-2792-1020</span>
+  <a href="mailto:info@ptmasinvestgroup.com">info@ptmasinvestgroup.com</a>
+  <b>{lang === "ar" ? "العنوان الأول" : "Primary Address"}</b>
+  <span>{ADDRESS}</span>
+  <b>{lang === "ar" ? "العنوان الثاني" : "Secondary Address"}</b>
+  <span>{SECOND_ADDRESS}</span>
+</div>    <div className="footer-bottom"><span>© {new Date().getFullYear()} PT MAS INVEST GROUP. All rights reserved.</span><a href="#top" className="back-top"><ArrowUp size={16}/> TOP</a></div>
   </footer>;
 }
 
