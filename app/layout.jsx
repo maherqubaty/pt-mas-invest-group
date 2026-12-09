@@ -1,8 +1,10 @@
+
 import "./globals.css";
 import LanguageProvider from "../components/LanguageProvider";
 
 const SITE_URL = "https://ptmasinvestgroup.com";
 const LOGO_URL = `${SITE_URL}/company-logo.webp`;
+const FAVICON_URL = `${SITE_URL}/favicon.png`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,16 +43,23 @@ export const metadata = {
   creator: "PT MAS INVEST GROUP",
   publisher: "PT MAS INVEST GROUP",
 
-  // Browser tab icon
+  // Favicon for Google Search and browsers
   icons: {
     icon: [
       {
-        url: "/company-logo.webp",
-        type: "image/webp",
+        url: "/favicon.png",
+        type: "image/png",
+        sizes: "96x96",
       },
     ],
-    shortcut: "/company-logo.webp",
-    apple: "/company-logo.webp",
+    shortcut: "/favicon.png",
+    apple: [
+      {
+        url: "/apple-icon.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
   },
 
   openGraph: {
@@ -142,6 +151,15 @@ const organizationSchema = {
   sameAs: ["https://wa.me/6281227921020"],
 };
 
+// Website identity for search engines
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "PT MAS INVEST GROUP",
+  alternateName: "PT MAS",
+  url: SITE_URL,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -152,6 +170,13 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationSchema),
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
           }}
         />
       </body>
