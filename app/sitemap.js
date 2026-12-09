@@ -1,9 +1,22 @@
-const routes = ["", "/about", "/products", "/gallery", "/blog", "/contact"];
+
+const SITE_URL = "https://ptmasinvestgroup.com";
+
+const routes = [
+  { path: "", priority: 1.0, frequency: "weekly" },
+  { path: "/about", priority: 0.8, frequency: "monthly" },
+  { path: "/products", priority: 0.9, frequency: "weekly" },
+  { path: "/gallery", priority: 0.7, frequency: "monthly" },
+  { path: "/blog", priority: 0.8, frequency: "weekly" },
+  { path: "/contact", priority: 0.8, frequency: "monthly" },
+];
+
 export default function sitemap() {
-  return routes.map((path) => ({
-    url: `https://ptmasinvestgroup.com${path}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.8
+  const lastModified = new Date();
+
+  return routes.map(({ path, priority, frequency }) => ({
+    url: `${SITE_URL}${path || ""}/`,
+    lastModified,
+    changeFrequency: frequency,
+    priority,
   }));
 }

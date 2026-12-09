@@ -3,19 +3,8 @@
 
 import { ArrowUpRight, Newspaper } from "lucide-react";
 import { PageShell } from "../../components/SiteChrome";
+import { sitePath } from "../../components/sitePath";
 import { useSiteLanguage } from "../../components/LanguageProvider";
-
-const BASE_PATH = "/pt-mas-invest-group";
-
-function sitePath(path) {
-  if (!path || !path.startsWith("/")) return path;
-
-  if (path === BASE_PATH || path.startsWith(`${BASE_PATH}/`)) {
-    return path;
-  }
-
-  return `${BASE_PATH}${path}`;
-}
 
 export default function BlogPage() {
   const { lang } = useSiteLanguage();
@@ -23,7 +12,6 @@ export default function BlogPage() {
 
   return (
     <PageShell>
-      {/* Blog Hero */}
       <section className="page-hero">
         <div className="section-kicker">
           {ar ? "الأخبار والتحديثات" : "NEWS & UPDATES"}
@@ -32,9 +20,9 @@ export default function BlogPage() {
         <h1>
           {ar ? (
             <>
-              من عالم
+              أخبار من عالم
               <br />
-              <span>الفحم لدينا.</span>
+              <span>فحم جوز الهند.</span>
             </>
           ) : (
             <>
@@ -47,8 +35,8 @@ export default function BlogPage() {
 
         <p>
           {ar
-            ? "أخبار الشركة ومعلومات المنتجات وتحديثات التصدير من PT MAS INVEST GROUP."
-            : "Company news, product information and export updates from PT MAS INVEST GROUP."}
+            ? "تابع أخبار الشركة ومعلومات المنتجات وآخر تحديثات التصدير من PT MAS INVEST GROUP."
+            : "Follow company news, product information, and the latest export updates from PT MAS INVEST GROUP."}
         </p>
 
         <div className="breadcrumb">
@@ -60,7 +48,6 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* Blog Empty State */}
       <section className="section blog-empty">
         <div className="blog-empty-icon">
           <Newspaper size={42} />
@@ -72,19 +59,18 @@ export default function BlogPage() {
 
         <h2>
           {ar
-            ? "ستنشر الأخبار والتحديثات هنا."
-            : "News and updates will be published here."}
+            ? "ستُنشر أخبارنا وتحديثاتنا هنا قريبًا."
+            : "Our news and updates will be published here soon."}
         </h2>
 
         <p>
           {ar
-            ? "للحصول على أحدث معلومات المنتجات واستفسارات التصدير، تواصل مع فريقنا مباشرة."
-            : "For the latest product information and export inquiries, contact our team directly."}
+            ? "للحصول على معلومات المنتجات أو للاستفسار عن التصدير، يُرجى التواصل مع فريقنا مباشرة."
+            : "For product information or export inquiries, please contact our team directly."}
         </p>
 
         <a className="text-link" href={sitePath("/contact")}>
           {ar ? "تواصل معنا" : "Contact us"}
-          {" "}
           <ArrowUpRight size={16} />
         </a>
       </section>

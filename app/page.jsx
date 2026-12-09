@@ -1,15 +1,16 @@
-"use client";
+ "use client";
 
-import { sitePath } from "../components/sitePath";
 import { useMemo, useState } from "react";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Menu, MessageCircle, X } from "lucide-react";
 import { ExportTicker } from "../components/SiteChrome";
 import { MediaImage } from "../components/MediaSlot";
 import { useSiteLanguage } from "../components/LanguageProvider";
+import { sitePath } from "../components/sitePath";
 
 const PHONE = "6281227921020";
 const EMAIL = "info@ptmasinvestgroup.com";
-const ADDRESS = "PT MAS INVEST GROUP, Jl. Kudus - Cengkalsewu, Pengingwangi, Kasiyan, Kec. Sukolilo, Kabupaten Pati, Jawa Tengah 59172, Indonesia";
+const ADDRESS = "PT MAS INVEST GROUP, Jalan Raya Juwana Pati, RT.1/RW.1, Ds. Gadingrejo, Juwana (Depan Gapura Gempol), Kabupaten Pati, Jawa Tengah, Indonesia 59185";
+const SECOND_ADDRESS = "PT MAS INVEST GROUP, Jl. Kudus - Cengkalsewu, Pengingwangi, Kasiyan, Kec. Sukolilo, Kabupaten Pati, Jawa Tengah 59172, Indonesia";
 const MAP = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS);
 
 const copy = {
@@ -113,7 +114,7 @@ export default function Home() {
           <span><b>PT MAS INVEST GROUP</b><small>NATURAL COCONUT SHELL CHARCOAL</small></span>
         </a>
         <nav className={menuOpen ? "nav open" : "nav"}>
-          {t.nav.map((item, i) => <a key={item} href={navLinks[i]} onClick={() => setMenuOpen(false)}>{item}</a>)}
+          {t.nav.map((item, i) => <a key={item} href={sitePath(navLinks[i])} onClick={() => setMenuOpen(false)}>{item}</a>)}
         </nav>
         <div className="header-actions">
           <div className="language" aria-label="Choose language">
@@ -207,7 +208,7 @@ export default function Home() {
           </div>
         </div>
         <div className="contact-details">
-          <div><MapPin/><span><b>{t.address}</b><small>{ADDRESS}</small><a href={MAP} target="_blank" rel="noreferrer">{t.map}<ArrowUpRight size={14}/></a></span></div>
+          <div><MapPin/><span><b>{t.address}</b><small>{ADDRESS}<br />{SECOND_ADDRESS}</small><a href={MAP} target="_blank" rel="noreferrer">{t.map}<ArrowUpRight size={14}/></a></span></div>
           <div><MessageCircle/><span><b>WhatsApp</b><small>+62 812-2792-1020</small><a href={waLink()} target="_blank" rel="noreferrer">wa.me/{PHONE}<ArrowUpRight size={14}/></a></span></div>
           <div><Mail/><span><b>Email</b><small>{EMAIL}</small><a href={`mailto:${EMAIL}`}>{t.email}<ArrowUpRight size={14}/></a></span></div>
         </div>
@@ -220,8 +221,8 @@ export default function Home() {
 
       <footer className="footer footer-expanded">
         <div className="footer-company"><a className="brand footer-brand" href={sitePath("/")}><img src={sitePath("/company-logo.webp")} alt="PT MAS INVEST GROUP logo"/><span><b>PT MAS INVEST GROUP</b><small>{t.footer}</small></span></a><p>Natural coconut shell charcoal briquettes for shisha and BBQ markets. Contact our team for product specifications and export inquiries.</p></div>
-        <div className="footer-links"><b>{lang === "ar" ? "تصفح" : "Explore"}</b>{t.nav.map((label,i)=><a key={label} href={navLinks[i]}>{label}</a>)}</div>
-        <div className="footer-contact"><b>{lang === "ar" ? "التواصل" : "Contact"}</b><span>+62 812-2792-1020</span><a href="mailto:info@ptmasinvestgroup.com">info@ptmasinvestgroup.com</a><span>{ADDRESS}</span></div>
+        <div className="footer-links"><b>{lang === "ar" ? "تصفح" : "Explore"}</b>{t.nav.map((label,i)=><a key={label} href={sitePath(navLinks[i])}>{label}</a>)}</div>
+        <div className="footer-contact"><b>{lang === "ar" ? "التواصل" : "Contact"}</b><span>+62 812-2792-1020</span><a href="mailto:info@ptmasinvestgroup.com">info@ptmasinvestgroup.com</a><span>{ADDRESS}</span><span>{SECOND_ADDRESS}</span></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} PT MAS INVEST GROUP. {t.rights}</span><a href="#home" className="back-top"><ArrowUp size={16}/> TOP</a></div>
       </footer>
       <a className="whatsapp-float" href={waLink()} target="_blank" rel="noreferrer" aria-label="Chat with PT MAS INVEST GROUP on WhatsApp"><MessageCircle size={27}/><span>WhatsApp</span></a>

@@ -60,3 +60,10 @@ See `MEDIA_GUIDE_AR.md` for the exact file paths used for carton photos, product
 - The 12 remaining product-photo positions, factory image, gallery images and production video have clearly labeled file-path slots. Add your own approved media using the exact paths in `MEDIA_GUIDE_AR.md`.
 - WhatsApp floating button has been made smaller and the logo display size has been increased.
 - Metadata, Open Graph and Twitter card information have been updated for search/social previews. SEO does not guarantee ranking; verify the final domain and submit the sitemap in Google Search Console after launch.
+
+
+## GitHub Pages deployment
+This project is configured for the repository URL `https://maherqubaty.github.io/pt-mas-invest-group/`. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds the static export and publishes the `out` directory. In GitHub, set **Settings → Pages → Build and deployment → Source: GitHub Actions**. Do not change the custom-domain DNS until the GitHub Pages URL has been tested successfully.
+
+## Google SEO
+The project includes page metadata, canonical URLs, Open Graph/Twitter metadata, a sitemap, robots.txt and Organization structured data. After the final domain is serving this build over HTTPS, verify the domain in Google Search Console and submit `https://ptmasinvestgroup.com/sitemap.xml`. Google controls crawl and indexing timing; SEO setup cannot guarantee immediate indexing or ranking.

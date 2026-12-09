@@ -1,5 +1,6 @@
 "use client";
 import { PageShell } from "../../components/SiteChrome";
+import { sitePath } from "../../components/sitePath";
 import { useSiteLanguage } from "../../components/LanguageProvider";
 import { MediaImage, VideoSlot } from "../../components/MediaSlot";
 
@@ -20,7 +21,7 @@ const factorySlots = [
 export default function GalleryPage(){
  const {lang}=useSiteLanguage(); const ar=lang==="ar";
  return <PageShell>
-  <section className="page-hero"><div className="section-kicker">{ar ? "المعرض" : "GALLERY"}</div><h1>{ar ? <>المنتجات و<br/><span>معرض الإنتاج</span></> : <>PRODUCT &<br/><span>PRODUCTION GALLERY</span></>}</h1><p>{ar ? "نظرة أقرب على فحم قشور جوز الهند وأشكال القوالب والتغليف وتجهيز الإنتاج." : "A closer look at coconut shell charcoal, briquette profiles, packaging and production preparation."}</p><div className="breadcrumb"><a href="/">{ar ? "الرئيسية" : "Home"}</a> / {ar ? "المعرض" : "Gallery"}</div></section>
+  <section className="page-hero"><div className="section-kicker">{ar ? "المعرض" : "GALLERY"}</div><h1>{ar ? <>المنتجات و<br/><span>معرض الإنتاج</span></> : <>PRODUCT &<br/><span>PRODUCTION GALLERY</span></>}</h1><p>{ar ? "نظرة أقرب على فحم قشور جوز الهند وأشكال القوالب والتغليف وتجهيز الإنتاج." : "A closer look at coconut shell charcoal, briquette profiles, packaging and production preparation."}</p><div className="breadcrumb"><a href={sitePath("/")}>{ar ? "الرئيسية" : "Home"}</a> / {ar ? "المعرض" : "Gallery"}</div></section>
   <section className="section gallery-section"><div className="section-heading"><div><div className="section-kicker">{ar ? "صور المنتجات الحقيقية" : "REAL PRODUCT PHOTOS"}</div><h2>{ar ? "منتجاتنا." : "Our products."}</h2></div><p>{ar ? "هذه صور الفحم والكراتين الحقيقية التي أرسلتها. يمكنك إضافة صور منتجات أخرى في الأماكن المخصصة بصفحة المنتجات." : "These are the real charcoal and carton photos you supplied. More product images can be added in the marked slots on the Products page."}</p></div>
    <div className="gallery-grid">{realImages.map((x,i)=><article className="gallery-card" key={x[0]}><div className="gallery-photo"><span>0{i+1}</span><MediaImage src={x[2]} alt={x[0]}/></div><div><h3>{x[0]}</h3><p>{x[1]}</p></div></article>)}</div>
   </section>

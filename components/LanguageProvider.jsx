@@ -4,6 +4,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 const LanguageContext = createContext(null);
+const LANGUAGE_KEY = "pt-mas-invest-group-language";
 
 export function useSiteLanguage() {
   return useContext(LanguageContext) || {
@@ -13,31 +14,31 @@ export function useSiteLanguage() {
 }
 
 export default function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState("en");
+  const [lang, setLang] = useState("en");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const savedLang = localStorage.getItem("site-language");
-    const initialLang = savedLang === "ar" ? "ar" : "en";
+    try {
+      const saved = window.localStorage.getItem(LANGUAGE_KEY);
 
-    setLangState(initialLang);
-    document.documentElement.lang = initialLang;
-    document.documentElement.dir =
-      initialLang === "ar" ? "rtl" : "ltr";
+      if (saved === "en" || saved === "ar") {
+        setLang(saved);
+      }
+    } catch (_) {}
 
     setReady(true);
   }, []);
 
-  function setLang(newLang) {
-    const selectedLang = newLang === "ar" ? "ar" : "en";
+  useEffect(() => {
+    if (!ready) return;
 
-    localStorage.setItem("site-language", selectedLang);
-    setLangState(selectedLang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    document.documentElement.lang = selectedLang;
-    document.documentElement.dir =
-      selectedLang === "ar" ? "rtl" : "ltr";
-  }
+    try {
+      window.localStorage.setItem(LANGUAGE_KEY, lang);
+    } catch (_) {}
+  }, [lang, ready]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang }}>
