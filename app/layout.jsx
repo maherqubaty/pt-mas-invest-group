@@ -1,10 +1,8 @@
-
 import "./globals.css";
 import LanguageProvider from "../components/LanguageProvider";
 
 const SITE_URL = "https://ptmasinvestgroup.com";
 const LOGO_URL = `${SITE_URL}/company-logo.webp`;
-const FAVICON_URL = `${SITE_URL}/favicon.png`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -16,7 +14,7 @@ export const metadata = {
   },
 
   description:
-    "PT MAS INVEST GROUP produces and supplies natural coconut shell charcoal briquettes for shisha and BBQ. Indonesian manufacturer and exporter offering quality products and export supply.",
+    "PT MAS INVEST GROUP is an Indonesian manufacturer and exporter of natural coconut shell charcoal briquettes for shisha and BBQ.",
 
   keywords: [
     "PT MAS INVEST GROUP",
@@ -43,16 +41,19 @@ export const metadata = {
   creator: "PT MAS INVEST GROUP",
   publisher: "PT MAS INVEST GROUP",
 
-  // Favicon for Google Search and browsers
   icons: {
     icon: [
+      {
+        url: "/favicon.ico",
+        type: "image/x-icon",
+      },
       {
         url: "/favicon.png",
         type: "image/png",
         sizes: "96x96",
       },
     ],
-    shortcut: "/favicon.png",
+    shortcut: "/favicon.ico",
     apple: [
       {
         url: "/apple-icon.png",
@@ -70,16 +71,19 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     alternateLocale: ["ar_AR"],
+    url: SITE_URL,
     images: [
       {
         url: LOGO_URL,
+        width: 1200,
+        height: 630,
         alt: "PT MAS INVEST GROUP - Natural Coconut Shell Charcoal",
       },
     ],
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "PT MAS INVEST GROUP | Coconut Shell Charcoal",
     description:
       "Natural coconut shell charcoal briquettes for shisha and BBQ from Indonesia.",
@@ -151,13 +155,13 @@ const organizationSchema = {
   sameAs: ["https://wa.me/6281227921020"],
 };
 
-// Website identity for search engines
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "PT MAS INVEST GROUP",
   alternateName: "PT MAS",
   url: SITE_URL,
+  inLanguage: ["en", "ar"],
 };
 
 export default function RootLayout({ children }) {
