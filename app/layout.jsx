@@ -1,8 +1,8 @@
-
 import "./globals.css";
 import LanguageProvider from "../components/LanguageProvider";
 
 const SITE_URL = "https://ptmasinvestgroup.com";
+const LOGO_URL = `${SITE_URL}/company-logo.webp`;
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -41,6 +41,18 @@ export const metadata = {
   creator: "PT MAS INVEST GROUP",
   publisher: "PT MAS INVEST GROUP",
 
+  // Browser tab icon
+  icons: {
+    icon: [
+      {
+        url: "/company-logo.webp",
+        type: "image/webp",
+      },
+    ],
+    shortcut: "/company-logo.webp",
+    apple: "/company-logo.webp",
+  },
+
   openGraph: {
     title: "PT MAS INVEST GROUP | Natural Coconut Shell Charcoal",
     description:
@@ -51,7 +63,7 @@ export const metadata = {
     alternateLocale: ["ar_AR"],
     images: [
       {
-        url: "/company-logo.webp",
+        url: LOGO_URL,
         alt: "PT MAS INVEST GROUP - Natural Coconut Shell Charcoal",
       },
     ],
@@ -62,7 +74,7 @@ export const metadata = {
     title: "PT MAS INVEST GROUP | Coconut Shell Charcoal",
     description:
       "Natural coconut shell charcoal briquettes for shisha and BBQ from Indonesia.",
-    images: ["/company-logo.webp"],
+    images: [LOGO_URL],
   },
 
   robots: {
@@ -83,7 +95,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "PT MAS INVEST GROUP",
   url: SITE_URL,
-  logo: `${SITE_URL}/company-logo.webp`,
+  logo: LOGO_URL,
   email: "info@ptmasinvestgroup.com",
   telephone: "+6281227921020",
 
@@ -116,7 +128,7 @@ const organizationSchema = {
     telephone: "+6281227921020",
     email: "info@ptmasinvestgroup.com",
     contactType: "sales",
-    availableLanguage: ["English", "Arabic", "Indonesian"],
+    availableLanguage: ["English", "Arabic"],
   },
 
   knowsAbout: [
@@ -127,18 +139,14 @@ const organizationSchema = {
     "Charcoal export",
   ],
 
-  sameAs: [
-    "https://wa.me/6281227921020",
-  ],
+  sameAs: ["https://wa.me/6281227921020"],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
 
         <script
           type="application/ld+json"
